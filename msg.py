@@ -4,10 +4,31 @@ from funcs import *
 from login import *
 from stu import *
 
+def process_message(content: str, stu_msg_obj):
+    pass
+
 class msg():
     def __init__(self,account: acc, student: stu) -> None:
         self.acc=account
         self.stu=student
+    
+    @staticmethod
+    def get_content_from_messages(messages_data: dict, count: int=1) -> str:
+        try:
+            return messages_data["result"][0]["content"]
+        except:
+            return ""
+    
+    @staticmethod
+    def get_id_from_messages(messages_data: dict, count: int=1) -> int:
+        try:
+            return messages_data["result"][0]["id"]
+        except:
+            return 0
+    
+    def get_messages_data(self, count: int):
+        return self.get(count)
+    
     def get_last(self):
         #TODO: 异常处理
         re = requests.get(urls().get_last_msg + self.acc.uid, headers=self.acc.headers, proxies=proxies)

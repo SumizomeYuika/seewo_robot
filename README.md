@@ -9,11 +9,11 @@ Seewo 班牌机器人是一个用于「希沃云班」微信小程序或「希�
 - 留言接收
 - 留言发送
 ## 使用
-1. 确保你已添加至少一个学校和学生，并拥有**完整** Python **3.10+** 的环境。
-2. 若没有**Requests**和**numpy**库，则运行：
+1. 确保你已添加至少一个学校和学生，并拥有**完整** Python **3.8+** 的环境。
+2. 若没有**Requests**、**numpy**、**Flask**和**schedule**库，则运行：
 
 ```
-pip3 install requests np
+pip3 install requests numpy pillow requests_toolbelt flask schedule
 ```
 3. 运行主程序：
 
